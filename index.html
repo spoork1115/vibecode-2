@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Guestbook - 방명록</title>
+    <meta name="description" content="사용자 정보를 저장하고 공유하는 모던하고 아름다운 방명록 웹사이트입니다.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css?v=3">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+    
+    <main class="container">
+        <header class="header">
+            <h1 class="title">GUESTBOOK</h1>
+            <p class="subtitle">방문하신 흔적과 소중한 한마디를 남겨주세요.</p>
+        </header>
+
+        <section class="form-section">
+            <form id="guestbook-form" novalidate>
+                <div class="input-group">
+                    <label for="name-input" class="input-label">이름</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user input-icon"></i>
+                        <input type="text" id="name-input" class="text-input" placeholder="이름을 입력하세요" required maxlength="20">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="message-input" class="input-label">메시지</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-comment input-icon message-icon"></i>
+                        <textarea id="message-input" class="textarea-input" placeholder="소중한 메시지를 남겨보세요" required maxlength="200"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-btn" class="submit-btn">
+                    <span>방명록 등록하기</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <div class="list-header">
+                <h2 class="list-title">작성된 방명록 <span id="entry-count" class="badge">0</span></h2>
+            </div>
+            <div id="guestbook-list" class="guestbook-list">
+                <!-- JavaScript를 통해 방명록 카드들이 여기에 렌더링됩니다. -->
+                <div id="empty-state" class="empty-state">
+                    <i class="fa-regular fa-folder-open empty-icon"></i>
+                    <p class="empty-text">아직 작성된 방명록이 없습니다.<br>첫 번째 메시지를 남겨보세요!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="modal-title">방명록 삭제</h3>
+            <p class="modal-text">이 방명록 글을 정말로 삭제하시겠습니까?</p>
+            <div class="modal-actions">
+                <button type="button" id="confirm-no" class="modal-btn btn-cancel">취소</button>
+                <button type="button" id="confirm-yes" class="modal-btn btn-confirm">삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=3"></script>
+</body>
+</html>
